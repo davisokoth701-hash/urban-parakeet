@@ -1,0 +1,107 @@
+/* Background Image */
+body {
+    margin: 0;
+    padding: 0;
+    background: url("assets/bg.jpg") no-repeat center center/cover;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Gradient Overlay */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 0, 180, 0.3),
+        rgba(255, 255, 255, 0.3)
+    );
+    backdrop-filter: blur(4px);
+}
+
+/* Floating Card */
+.search-container {
+    position: relative;
+    z-index: 99;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    animation: floatBox 3s infinite ease-in-out;
+}
+
+/* Animation */
+@keyframes floatBox {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Title */
+.title {
+    font-size: 35px;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Search Box */
+.search-box {
+    display: flex;
+    background: white;
+    border-radius: 40px;
+    padding: 10px;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    font-size: 17px;
+    background: #f7f7f7;
+}
+
+.search-box button {
+    padding: 12px 20px;
+    background: hotpink;
+    border: none;
+    border-radius: 40px;
+    font-size: 17px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background: #ff2cac;
+}
+
+/* Flower animation */
+.flower {
+    position: absolute;
+    top: -50px;
+    width: 40px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
